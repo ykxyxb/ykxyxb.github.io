@@ -1,535 +1,230 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>刘宏 - 个人简历</title>
-  <style>
-    :root {
-      --primary: #1a5fb4;
-      --dark: #2d3748;
-      --light: #f8f9fa;
-      --gray: #718096;
-      --border: #e2e8f0;
-      --glow: rgba(26, 95, 180, 0.15);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background-color: #fff;
-      padding: 20px;
-      scroll-behavior: smooth;
-    }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-      padding: 20px 0;
-      border-bottom: 2px solid var(--border);
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      align-items: center;
-      gap: 18px;
-      position: relative;
-      overflow: hidden;
-    }
-    header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 20% 20%, var(--glow), transparent 35%),
-                  radial-gradient(circle at 80% 0%, rgba(26, 95, 180, 0.12), transparent 30%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .avatar {
-      width: 180px;
-      height: 180px;
-      max-width: 100%;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 3px solid var(--border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      justify-self: center;
-      position: relative;
-      z-index: 1;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .avatar:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
-    }
-    .header-text {
-      text-align: left;
-      position: relative;
-      z-index: 1;
-    }
-    h1 {
-      font-size: 2.4rem;
-      color: var(--dark);
-      margin-bottom: 5px;
-    }
-    .subtitle {
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 1.1rem;
-    }
-    .contact {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      margin-top: 10px;
-      font-size: 0.95rem;
-    }
-    .contact-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-weight: 600;
-      background: #f3f6fb;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
-      white-space: nowrap;
-      width: fit-content;
-    }
-    .contact-item:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-      background: #eef4ff;
-    }
-    .contact-item.phone { color: #0b6d2b; border-color: #ccead6; background: #f0fbf4; }
-    .contact-item.email { color: #134d91; border-color: #cfe2ff; background: #f3f7ff; }
-    section {
-      margin-bottom: 30px;
-    }
-    h2 {
-      font-size: 1.5rem;
-      color: var(--primary);
-      margin: 25px 0 15px 0;
-      padding-left: 0 !important;
-      border-left: none !important;
-    }
-    .timeline-item {
-      margin-bottom: 20px;
-      padding-left: 20px;
-      border-left: 2px solid var(--border);
-      position: relative;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -7px;
-      top: 8px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), #6aa4ff);
-    }
-    .timeline-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-    }
-    .time {
-      font-weight: 600;
-      color: var(--dark);
-    }
-    .org {
-      font-weight: 600;
-      color: var(--primary);
-    }
-    .role {
-      color: var(--gray);
-    }
-    ul {
-      padding-left: 20px;
-      margin-top: 8px;
-    }
-    li {
-      margin-bottom: 6px;
-    }
-    .papers {
-      list-style: none;
-    }
-    .basic-info-list {
-      list-style: none;
-      padding-left: 0;
-    }
-    .basic-info-list .list-card {
-      position: relative;
-      padding-left: 32px;
-    }
-    .basic-info-list .list-card::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), #6aa4ff);
-    }
-    .basic-info-list li:not(.list-card) {
-      position: relative;
-      padding-left: 32px;
-      list-style: none;
-    }
-    .basic-info-list li:not(.list-card)::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), #6aa4ff);
-    }
-    .list-card ul {
-      list-style: none;
-      padding-left: 0;
-      margin-top: 8px;
-    }
-    .list-card ul li {
-      list-style: none;
-      color: #333;
-      margin-bottom: 4px;
-    }
-    .paper {
-      background: #f9fafb;
-      padding: 14px 16px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-      border-left: 3px solid var(--primary);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .paper:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-    }
-    .paper-title {
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .paper-journal {
-      color: var(--gray);
-    }
-    .paper-if {
-      background: var(--primary);
-      color: white;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      margin-left: 6px;
-    }
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .skill-tag {
-      background: #e2e8f0;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .skill-tag:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-    }
-    .list-card {
-      background: #f9fafb;
-      padding: 12px 14px;
-      border-radius: 8px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      margin-bottom: 10px;
-    }
-    .list-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
-    }
-    .highlight {
-      background: #fff9db;
-      padding: 2px 4px;
-      border-radius: 3px;
-    }
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--gray);
-      font-size: 0.9rem;
-    }
-    /* 进入视口的轻量动画 */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @media (max-width: 768px) {
-      header {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .header-text { text-align: center; }
-      .contact { flex-direction: column; align-items: center; }
-      h1 { font-size: 2rem; }
-      .paper { padding: 12px; }
-      .avatar {
-        width: auto;
-        height: auto;
-        max-width: min(140px, 30vw);
-        max-height: min(140px, 30vw);
-        object-fit: contain;
-        object-position: center;
-        display: block;
-      }
-    }
-    .columns {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 26px;
-      align-items: start;
-    }
-    .column {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .column section {
-      margin-bottom: 0;
-    }
-    @media (max-width: 900px) {
-      .columns {
-        grid-template-columns: 1fr;
-      }
-      .column { gap: 24px; }
-      section { margin-bottom: 24px; }
-    }
-    #backTop {
-      position: fixed;
-      right: 18px;
-      bottom: 24px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
-      display: none;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      z-index: 20;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
-    }
-    #backTop.show {
-      display: inline-flex;
-      opacity: 1;
-    }
-    #backTop:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liu Hong | 个人简历</title>
+    <meta name="description" content="Liu Hong, Researcher focused on NSCLC, multi-omics, AI perturbation model, immunotherapy resistance">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5282;
+            --secondary: #38a169;
+            --text: #2d3748;
+            --light-text: #718096;
+            --bg: #ffffff;
+            --card-bg: #f7fafc;
+            --border: #e2e8f0;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.65;
+            padding-bottom: 4rem;
+        }
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 1.2rem;
+        }
+        header {
+            padding: 3rem 0 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+        }
+        .header-wrap {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .avatar {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 999px;
+            border: 3px solid var(--border);
+        }
+        .info h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .info .subtitle {
+            color: var(--light-text);
+            margin: 0.4rem 0 0.8rem;
+            font-size: 1.05rem;
+        }
+        nav {
+            margin: 1.2rem 0;
+        }
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin-right: 1.4rem;
+            font-weight: 500;
+            transition: color .2s;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        section {
+            margin-bottom: 2.4rem;
+        }
+        section h2 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            border-left: 4px solid var(--secondary);
+            padding-left: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.2rem 1.4rem;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+        }
+        .paper-title {
+            font-weight: 500;
+        }
+        .paper-meta {
+            margin-top: 0.5rem;
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+        .paper-tag {
+            display: inline-block;
+            background-color: #e6f4ea;
+            color: #22543d;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            margin-top: 0.6rem;
+        }
+        ul {
+            padding-left: 1.6rem;
+        }
+        li {
+            margin-bottom: 0.6rem;
+        }
+        a.link {
+            color: var(--primary);
+        }
+        a.link:hover {
+            color: var(--secondary);
+        }
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+        @media print {
+            body {
+                padding: 1rem;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            nav {
+                display: none;
+            }
+        }
+        @media (max-width:640px) {
+            .header-wrap {
+                justify-content: center;
+                text-align: center;
+            }
+            .info h1 {
+                font-size: 1.8rem;
+            }
+            nav a {
+                display: inline-block;
+                margin: 0.3rem 0.6rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <img class="avatar" src="liuhong.jpg" alt="刘宏照片">
-      <div class="header-text">
-        <h1>刘宏 Liu Hong</h1>
-        <div class="subtitle">肿瘤学博士后 · 临床医师 · 生物信息学爱好者</div>
-        <div class="contact">
-            <div class="contact-item email">✉️ ******@smu.edu.cn </div>
-          <span>🎓 南方医科大学珠江医院 · 肿瘤科博士后 </span>
-        </div>
-      </div>
-    </header>
+    <div class="container">
+        <header>
+            <div class="header-wrap">
+                <img src="./liuhong.jpg" alt="Liu Hong" class="avatar">
+                <div class="info">
+                    <h1>Liu Hong 刘红</h1>
+                    <div class="subtitle">研究方向：非小细胞肺癌、多组学、Transformer扰动模型、免疫治疗耐药</div>
+                    <nav>
+                        <a href="#about">关于我</a>
+                        <a href="#publications">学术论文</a>
+                        <a href="#skills">技能</a>
+                        <a href="#contact">联系</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
 
-    <div class="columns">
-      <div class="column">
-        <section class="reveal">
-          <h2>📌 基本信息</h2>
-          <ul class="basic-info-list">
-            <li class="list-card">出生年月：1993年04月</li>
-            <li class="list-card">现职称：住院医师</li>
-            <li class="list-card">专业方向：肿瘤学（专业型，肿瘤内科）</li>
-            <li class="list-card">资格证书：医师资格证、执业医师证、住院医师规培证、GCP、CET-6</li>
-          </ul>
+        <section id="about">
+            <h2>关于我</h2>
+            <div class="card">
+                <p>你可以在这里填写个人简介、教育经历、研究经历。</p>
+                <p>示例模板：致力于肿瘤多组学整合与AI扰动建模研究，聚焦非小细胞肺癌免疫治疗耐药机制挖掘，利用Transformer模型开展跨细胞组学分析。</p>
+            </div>
         </section>
 
-        <section class="reveal">
-          <h2>🎓 教育经历</h2>
-          <div class="timeline-item">
-            <div class="time">2022.09 – 2025.06</div>
-            <div class="org">中山大学肿瘤防治中心</div>
-            <div class="role">临床医学 · 博士研究生（临床医学/肿瘤学）</div>
-            <div>导师：黄岩 教授</div>
-          </div>
-          <div class="timeline-item">
-            <div class="time">2017.09 – 2020.06</div>
-            <div class="org">浙江大学医学院附属第二医院</div>
-            <div class="role">临床医学 · 硕士研究生（临床医学/肿瘤学）</div>
-            <div>导师：何雪心 教授</div>
-          </div>
-          <div class="timeline-item">
-            <div class="time">2012.09 – 2017.06</div>
-            <div class="org">南昌大学</div>
-            <div class="role">临床医学 · 本科</div>
-          </div>
+        <section id="publications">
+            <h2>学术论文 Publications</h2>
+            <div class="card">
+                <p class="paper-title">GSTP1 is associated with NSCLC immunotherapy resistance: multi-omic discovery via transformer-based perturbation across 109 cell types</p>
+                <div class="paper-meta">
+                    <span>Journal of Translational Medicine (JTM), 2026</span>
+                    <br>
+                    <span>Liu Hong, [共同作者列表]</span>
+                </div>
+                <span class="paper-tag">Original Article</span>
+                <div style="margin-top:0.7rem;">
+                    <a class="link" href="#" target="_blank">DOI / 在线链接（后续补上）</a>
+                </div>
+            </div>
         </section>
 
-        <section class="reveal">
-          <h2>📄 论文发表 </h2>
-          <ul class="papers">
-            <li class="paper">
-              <div class="paper-title">
-                <a href="https://link.springer.com/article/10.1186/s12967-024-05123-9" target="_blank" rel="noreferrer">
-                  Integrated analysis of single-cell and bulk RNA sequencing data reveals a myeloid cell-related regulon predicting neoadjuvant immunotherapy response across cancers
-                </a>
-              </div>
-              <div class="paper-journal">Journal of Translational Medicine <span class="paper-if">IF=9.7</span> <span class="highlight">第一作者</span></div>
-            </li>
-            <li class="paper">
-              <div class="paper-title">
-                <a href="https://onlinelibrary.wiley.com/doi/10.1002/cam4.2644" target="_blank" rel="noreferrer">
-                  Predictive value of a nomogram for melanomas with brain metastases at initial diagnosis
-                </a>
-              </div>
-              <div class="paper-journal">Cancer Medicine <span class="paper-if">IF=3.5</span> <span class="highlight">第一作者</span></div>
-            </li>
-            <li class="paper">
-              <div class="paper-title">
-                <a href="https://onlinelibrary.wiley.com/doi/10.1002/cam4.3030" target="_blank" rel="noreferrer">
-                  Evaluating overall survival and competing risks of survival in patients with early-stage breast cancer using a comprehensive nomogram
-                </a>
-              </div>
-              <div class="paper-journal">Cancer Medicine <span class="paper-if">IF=3.5</span> <span class="highlight">共一作者（第二）</span></div>
-            </li>
-            <li class="paper">
-              <div class="paper-title">
-                <a href="https://www.spandidos-publications.com/10.3892/ol.2020.11252" target="_blank" rel="noreferrer">
-                  Prognosis of ovarian clear cell cancer compared to other epithelial cancer types: a population-based analysis
-                </a>
-              </div>
-              <div class="paper-journal">Oncology Letters <span class="paper-if">IF=2.1</span> <span class="highlight">第一作者</span></div>
-            </li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="column">
-        <section class="reveal">
-          <h2>💼 工作经历</h2>
-          <div class="timeline-item">
-            <div class="time">2025.07 – 至今</div>
-            <div class="org">南方医科大学珠江医院</div>
-            <div class="role">肿瘤科 · 博士后（研究方向：肿瘤免疫治疗耐药）</div>
-          </div>
-          <div class="timeline-item">
-            <div class="time">2020.09 – 2022.06</div>
-            <div class="org">中国医学科学院肿瘤医院深圳医院 </div>
-            <div class="role">住院医师</div>
-          </div>
+        <section id="skills">
+            <h2>技能 Skills</h2>
+            <div class="card">
+                <ul>
+                    <li>多组学数据分析：转录组、蛋白组、表观组整合分析</li>
+                    <li>Python / PyTorch，Transformer 模型开发、扰动建模</li>
+                    <li>肿瘤免疫、NSCLC、免疫治疗耐药研究</li>
+                    <li>R, Seurat, 统计分析、可视化</li>
+                </ul>
+            </div>
         </section>
 
-        <section class="reveal">
-          <h2>🏆 获奖情况</h2>
-          <ul class="basic-info-list">
-            <li class="list-card">博士：校三等奖学金</li>
-            <li class="list-card">硕士：校优秀毕业生、校三好学生</li>
-            <li class="list-card">本科：校二等奖学金</li>
-          </ul>
+        <section id="contact">
+            <h2>联系方式 Contact</h2>
+            <div class="card">
+                <p>邮箱：your-email@example.com</p>
+                <p>GitHub：<a class="link" href="https://github.com/ykxyxb" target="_blank">github.com/ykxyxb</a></p>
+                <p>个人主页：<a class="link" href="https://liuhong.website" target="_blank">liuhong.website</a></p>
+            </div>
         </section>
 
-        <section class="reveal">
-          <h2>🔬 科研经历</h2>
-          <ul>
-            <li class="list-card"><strong>免疫治疗耐药小鼠模型的构建、多组学测序和分析及关键基因逆转耐药机制研究（博士课题）</strong><br>
-              • 负责小鼠模型构建、样本收集、数据收集、分析及基础实验全流程</li>
-          </ul>
-        </section>
-
-        <section class="reveal">
-          <h2>💻 技术能力</h2>
-          <div class="skills">
-            <span class="skill-tag">R</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Linux / Shell</span>
-            <span class="skill-tag">HTML / CSS / JavaScript</span>
-            <span class="skill-tag">R Shiny</span>
-            <span class="skill-tag">scRNAseq、空间转录组分析</span>
-            <span class="skill-tag">ATAC-seq / ChIP-seq / CUT&Tag</span>
-          </div>
-        </section>
-
-        <section class="reveal">
-          <h2>✅ 自我评价</h2>
-          <ul>
-            <li class="list-card"><strong>临床素养</strong>：完成住院医师规范化培训，2年三甲医院肿瘤科临床经验，知识扎实</li>
-            <li class="list-card"><strong>科研素养</strong>：
-              <ul>
-                <li>• 熟悉多种分子生物学实验技术（包括ATAC-seq、CUT&Tag自建库等）</li>
-                <li>• 熟练掌握多组学（bulk RNAseq、scRNAseq、空间转录组、ATAC-seq、CUT&Tag等）上下游分析流程</li>
-                <li>• 具备独立完成“生物信息学分析→湿实验→网页展示”闭环研究能力</li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-      </div>
+        <footer>
+            © 2026 Liu Hong | Powered by GitHub Pages
+        </footer>
     </div>
-
-    <button id="backTop" aria-label="返回顶部">⬆ 返回顶部</button>
-
-    <footer>
-      更新于 2026年10月 | 简历网页版
-    </footer>
-
-  <script>
-    // 进入视口时渐显
-    const revealItems = document.querySelectorAll('.reveal, .paper, .timeline-item');
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealItems.forEach(el => io.observe(el));
-
-    // 返回顶部按钮
-    const backTop = document.getElementById('backTop');
-    const toggleBackTop = () => {
-      if (window.scrollY > 240) {
-        backTop.classList.add('show');
-      } else {
-        backTop.classList.remove('show');
-      }
-    };
-    window.addEventListener('scroll', toggleBackTop, { passive: true });
-    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  </script>
-  </div>
 </body>
 </html>
