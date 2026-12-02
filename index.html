@@ -122,9 +122,10 @@
   }
   .side-org{
     display:flex;gap:6px;justify-content:center;align-items:flex-start;
-    font-size:13px;color:var(--side-sub);
-    margin-top:8px;
+    font-size:14.2px;font-weight:700;color:#d9e3ee;
+    margin-top:10px;
     text-align:center;
+    letter-spacing:.2px;
   }
 
   .side-block{margin-top:30px;}
@@ -148,15 +149,38 @@
   }
   .side-row dt{color:var(--side-sub);}
   .side-row dd{color:#f0f2f4;font-weight:500;}
-  .side-chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .side-row-wide{display:block;padding:6px 0 4px;}
+  .side-row-wide dt{margin-bottom:8px;}
+  .side-row-wide dd{display:flex;flex-wrap:wrap;gap:6px;margin-left:82px;}
+  .side-chips{display:flex;flex-wrap:wrap;gap:8px;}
   .side-chip{
+    --c:#4ea1e0;
+    --bg:rgba(78,161,224,.20);
+    --bd:rgba(78,161,224,.52);
     font-size:12.6px;
-    padding:5px 10px;
-    border-radius:4px;
-    background:rgba(255,255,255,.10);
-    border:1px solid rgba(255,255,255,.13);
-    color:#e6e9ec;
+    line-height:1.35;
+    padding:5px 10px 5px 9px;
+    border-radius:6px;
+    background:var(--bg);
+    border:1px solid var(--bd);
+    border-left:3px solid var(--c);
+    color:#f4f8fc;
+    box-shadow:0 2px 7px rgba(0,0,0,.20);
   }
+  .side-chip:nth-child(2){--c:#e8a63c;--bg:rgba(232,166,60,.20);--bd:rgba(232,166,60,.52);}
+  .side-chip:nth-child(3){--c:#34b3a0;--bg:rgba(52,179,160,.20);--bd:rgba(52,179,160,.52);}
+  .side-chip:nth-child(4){--c:#a884e6;--bg:rgba(168,132,230,.20);--bd:rgba(168,132,230,.52);}
+  .side-chip:nth-child(5){--c:#e8799c;--bg:rgba(232,121,156,.20);--bd:rgba(232,121,156,.52);}
+  .side-chip:nth-child(6){--c:#5cbf72;--bg:rgba(92,191,114,.20);--bd:rgba(92,191,114,.52);}
+  .side-chip:nth-child(7){--c:#ea7a4e;--bg:rgba(234,122,78,.20);--bd:rgba(234,122,78,.52);}
+  .side-chip:nth-child(8){--c:#46b0c8;--bg:rgba(70,176,200,.20);--bd:rgba(70,176,200,.52);}
+  .chips-bio .side-chip:nth-child(1){--c:#5cbf72;--bg:rgba(92,191,114,.20);--bd:rgba(92,191,114,.52);}
+  .chips-bio .side-chip:nth-child(2){--c:#34b3a0;--bg:rgba(52,179,160,.20);--bd:rgba(52,179,160,.52);}
+  .chips-bio .side-chip:nth-child(3){--c:#46b0c8;--bg:rgba(70,176,200,.20);--bd:rgba(70,176,200,.52);}
+  .chips-bio .side-chip:nth-child(4){--c:#4ea1e0;--bg:rgba(78,161,224,.20);--bd:rgba(78,161,224,.52);}
+  .chips-bio .side-chip:nth-child(5){--c:#a884e6;--bg:rgba(168,132,230,.20);--bd:rgba(168,132,230,.52);}
+  .chips-bio .side-chip:nth-child(6){--c:#e8799c;--bg:rgba(232,121,156,.20);--bd:rgba(232,121,156,.52);}
+  .chips-bio .side-chip:nth-child(7){--c:#e8a63c;--bg:rgba(232,166,60,.20);--bd:rgba(232,166,60,.52);}
   .side-list{display:flex;flex-direction:column;gap:9px;}
   .side-list li{
     list-style:none;
@@ -196,8 +220,8 @@
   .entry:last-child{margin-bottom:0;}
   .entry-top{
     display:grid;
-    grid-template-columns:126px minmax(0,1fr) auto;
-    gap:12px;
+    grid-template-columns:116px minmax(0,1fr) minmax(0,auto);
+    gap:9px;
     align-items:baseline;
   }
   .entry-date{
@@ -206,8 +230,8 @@
     letter-spacing:.2px;
     white-space:nowrap;
   }
-  .entry-org{font-size:15.4px;font-weight:800;color:var(--blue-dark);}
-  .entry-role{font-size:13.4px;color:var(--ink);text-align:right;}
+  .entry-org{font-size:15.4px;font-weight:800;color:var(--blue-dark);white-space:nowrap;}
+  .entry-role{font-size:14.2px;font-weight:700;color:#1f3b58;text-align:right;}
   .entry-body{margin-top:6px;}
   .entry-body li{
     list-style:none;
@@ -305,7 +329,16 @@
         <div class="side-row"><dt>出生年月</dt><dd>1993年04月</dd></div>
         <div class="side-row"><dt>现职称</dt><dd>住院医师</dd></div>
         <div class="side-row"><dt>专业方向</dt><dd>肿瘤学（专业型，肿瘤内科）</dd></div>
-        <div class="side-row"><dt>资格证书</dt><dd>医师资格证、执业医师证、住院医师规培证、GCP、CET-6</dd></div>
+        <div class="side-row side-row-wide">
+          <dt>资格证书</dt>
+          <dd class="side-chips">
+            <span class="side-chip">医师资格证</span>
+            <span class="side-chip">执业医师证</span>
+            <span class="side-chip">住院医师规培证</span>
+            <span class="side-chip">GCP</span>
+            <span class="side-chip">CET-6</span>
+          </dd>
+        </div>
         <div class="side-row"><dt>邮箱</dt><dd>***@smu.edu.cn</dd></div>
       </dl>
     </div>
@@ -313,9 +346,9 @@
     <div class="side-block">
       <div class="side-title">
         <span class="ic">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/><path d="M13 5l-2 14"/></svg>
         </span>
-        <h3>技术能力</h3>
+        <h3>编程能力</h3>
       </div>
       <div class="side-chips">
         <span class="side-chip">R</span>
@@ -323,9 +356,25 @@
         <span class="side-chip">Linux / Shell</span>
         <span class="side-chip">HTML / CSS / JavaScript</span>
         <span class="side-chip">R Shiny</span>
-        <span class="side-chip">scRNAseq、空间转录组分析</span>
-        <span class="side-chip">ATAC-seq/scATAC-seq/ChIP-seq/CUT&amp;Tag</span>
         <span class="side-chip">网页数据库搭建</span>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-title">
+        <span class="ic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/><path d="M9.2 8h5.6"/><path d="M9.2 16h5.6"/></svg>
+        </span>
+        <h3>生物信息学能力</h3>
+      </div>
+      <div class="side-chips chips-bio">
+        <span class="side-chip">scRNAseq</span>
+        <span class="side-chip">空间转录组</span>
+        <span class="side-chip">ATAC-seq</span>
+        <span class="side-chip">scATAC-seq</span>
+        <span class="side-chip">ChIP-seq</span>
+        <span class="side-chip">CUT&amp;Tag</span>
+        <span class="side-chip">WGBS</span>
       </div>
     </div>
 
@@ -398,7 +447,7 @@
       <div class="entry">
         <div class="entry-top">
           <span class="entry-date">2020.09 – 2022.06</span>
-          <span class="entry-org">中国医学科学院肿瘤医院深圳医院</span>
+          <span class="entry-org">中国医学科学院·肿瘤医院·深圳医院</span>
           <span class="entry-role">肿瘤内科 · 住院医师</span>
         </div>
       </div>
@@ -416,7 +465,7 @@
         <div class="entry-top" style="grid-template-columns:1fr;">
           <span class="entry-org" style="font-size:14.8px;line-height:1.55;">免疫治疗耐药小鼠模型的构建、多组学测序和分析及关键基因逆转耐药机制研究</span>
         </div>
-        <ul class="entry-body"><li>负责小鼠模型构建、样本收集、数据收集、分析及基础实验全流程</li></ul>
+        <ul class="entry-body"><li>负责小鼠模型构建、样本收集、数据收集、分析及基础实验全流程。</li></ul>
       </div>
     </section>
 
@@ -480,14 +529,14 @@
       </div>
       <div class="eval-group">
         <div class="eval-head">临床素养</div>
-        <ul><li>完成住院医师规范化培训，2年三甲医院肿瘤科临床经验，知识扎实</li></ul>
+        <ul><li>完成3年住院医师规范化培训，2年三甲医院肿瘤内科工作经验（独立出门诊和住院部患者管理，临床试验患者管理），博士期间完成1整年临床一线工作，临床基础扎实。</li></ul>
       </div>
       <div class="eval-group">
         <div class="eval-head">科研素养</div>
         <ul>
-          <li>熟悉多种分子生物学实验技术（包括 ATAC-seq、CUT&amp;Tag 自建库等）</li>
-          <li>熟练掌握多组学（bulk RNAseq、scRNAseq、空间转录组、ATAC-seq、CUT&amp;Tag 等）上下游分析流程</li>
-          <li>具备网页数据库搭建全流程能力</li>
+          <li>熟悉多种分子生物学实验技术（包括 ATAC-seq、CUT&amp;Tag、WGBS 自建库等）；</li>
+          <li>熟练掌握多组学上下游分析流程；</li>
+          <li>具备网页数据库搭建全流程能力。</li>
         </ul>
       </div>
     </section>
