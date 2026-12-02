@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-canvas-width="1080" data-canvas-height="1600">
+<html lang="zh-CN" data-canvas-width="1080" data-canvas-height="1520">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,525 +33,466 @@
     font-display:swap;
     src:url(https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/infinite-canvas/fonts/v1/source-han-sans-sc-vf/source-han-sans-sc-vf.otf) format('opentype');
   }
+
   :root{
-    --primary:#1f6fb2;
-    --primary-dark:#174f7d;
-    --text:#2b3440;
-    --text-sub:#6b7684;
-    --bg:#eef2f8;
-    --card:#ffffff;
-    --soft:#f4f7fb;
-    --line:#e3eaf2;
-    --tag-bg:#eef1f6;
-    --badge-if:#1f6fb2;
-    --badge-role:#fdf3d8;
-    --badge-role-text:#9a7b16;
+    --ink:#22303f;
+    --sub:#63707f;
+    --line:#dde6ef;
+    --blue:#1f6fb2;
+    --blue-dark:#164a75;
+    --side:#33373d;
+    --side-2:#2b2f34;
+    --side-text:#eceef1;
+    --side-sub:#b4bac1;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
   body{
     font-family:"Source Han Sans SC VF","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:var(--bg);
-    color:var(--text);
+    background:#e9edf2;
+    color:var(--ink);
     line-height:1.6;
-    padding:32px 16px;
+    padding:26px 16px;
   }
-  .resume{
-    max-width:1080px;
+  .page{
+    width:1080px;
+    min-height:1520px;
     margin:0 auto;
-    background:var(--card);
-    border-radius:20px;
-    box-shadow:0 10px 40px rgba(31,111,178,.10);
+    display:grid;
+    grid-template-columns:330px minmax(0,1fr);
+    background:#fff;
+    box-shadow:0 12px 44px rgba(28,60,92,.16);
     overflow:hidden;
   }
 
-  /* ===== Header ===== */
-  .header{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 322px;
-    align-items:stretch;
-    background:linear-gradient(120deg,#eaf3fb 0%,#f6f9fd 60%,#ffffff 100%);
-    border-bottom:1px solid var(--line);
+  /* ============ 左侧深色栏 ============ */
+  .side{
+    background:linear-gradient(180deg,#3a3f45 0%,#2f343a 55%,#282c31 100%);
+    color:var(--side-text);
+    padding:0 30px 40px;
   }
-  .header-main{
-    display:flex;
-    gap:26px;
-    align-items:center;
-    padding:28px 34px 28px 38px;
-  }
-  .avatar{
-    flex:0 0 126px;
-    width:126px;
-    height:158px;
-    border-radius:12px;
+  .hero{
+    position:relative;
+    height:320px;
+    margin:0 -30px 18px;
+    background:#2b3036;
     overflow:hidden;
-    background:#f2f6fb;
   }
-  .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-  .header-info{flex:1;min-width:0;}
-  .header-basic{
-    border-left:1px solid var(--line);
-    padding:28px 30px 28px 26px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(130deg,#3e9cd9 0%,#1f6fb2 100%);
+    clip-path:polygon(0 0,100% 0,100% 28%,0 76%);
   }
-  .hb-title{
-    font-size:15px;
-    font-weight:800;
-    letter-spacing:.5px;
-    color:var(--primary-dark);
+  .hero-brand{
+    position:absolute;left:34px;right:34px;top:26px;
+    text-align:center;
+    font-size:11px;letter-spacing:7px;font-weight:700;
+    color:rgba(255,255,255,.95);
+    padding-bottom:9px;
+    border-bottom:1px solid rgba(255,255,255,.55);
   }
-  .hb-list{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    gap:4px;
+  .photo{
+    position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+    width:198px;height:226px;
+    background:#fff;
+    padding:4px;
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
   }
-  .hb-row{
-    display:grid;
-    grid-template-columns:66px minmax(0,1fr);
-    gap:10px;
-    align-items:baseline;
-    padding:7px 0;
-    border-bottom:1px dashed var(--line);
-    font-size:14px;
-    line-height:1.55;
+  .photo img{
+    width:100%;height:100%;
+    object-fit:cover;display:block;
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
   }
-  .hb-row:last-child{border-bottom:0;}
-  .hb-row dt{color:var(--text-sub);font-weight:500;}
-  .hb-row dd{color:var(--text);font-weight:700;}
-  .name{
-    font-size:34px;
-    font-weight:800;
-    letter-spacing:1px;
-    color:#1d2b3a;
-  }
-  .name .en{font-weight:700;color:#33475c;margin-left:10px;}
-  .tagline{
-    margin-top:8px;
-    font-size:17px;
-    font-weight:600;
-    color:var(--primary);
-  }
-  .contact{
-    margin-top:14px;
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:10px;
-  }
-  .email-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-size:14px;
-    color:var(--text-sub);
-  }
-  .org-line{
-    margin-top:10px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:15px;
-    color:var(--text);
-    font-weight:600;
-  }
-
-  /* ===== Body grid ===== */
-  .body{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px 34px;
-    padding:30px 38px 38px;
-  }
-  .col{display:flex;flex-direction:column;gap:30px;min-width:0;}
-
-  .section-title{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-size:20px;
-    font-weight:800;
-    color:var(--primary-dark);
-    margin-bottom:16px;
-  }
-  .section-title .icon{font-size:20px;}
-
-  /* ===== Basic info ===== */
-  .info-list{display:flex;flex-direction:column;gap:10px;}
-  .info-item{
-    display:flex;
-    gap:12px;
-    align-items:flex-start;
-    background:var(--soft);
-    border-radius:12px;
-    padding:12px 16px;
-    font-size:15px;
-  }
-  .dot{
-    flex:0 0 9px;
-    width:9px;height:9px;
-    border-radius:50%;
-    background:var(--primary);
-    margin-top:9px;
-  }
-  .info-item b{font-weight:700;}
-
-  /* ===== Timeline ===== */
-  .timeline{position:relative;padding-left:6px;}
-  .tl-item{position:relative;padding:0 0 22px 22px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:"";
-    position:absolute;
-    left:0;top:6px;
-    width:11px;height:11px;
-    border-radius:50%;
-    background:var(--primary);
-    box-shadow:0 0 0 4px #e3eef8;
-  }
-  .tl-item::after{
-    content:"";
-    position:absolute;
-    left:5px;top:22px;bottom:0;
-    width:1px;
-    background:var(--line);
-  }
-  .tl-item:last-child::after{display:none;}
-  .tl-date{font-size:14px;color:var(--text-sub);font-weight:600;}
-  .tl-org{font-size:16px;font-weight:700;color:var(--primary);margin:3px 0;}
-  .tl-desc{font-size:14.5px;color:var(--text);}
-  .tl-sub{font-size:14px;color:var(--text-sub);margin-top:2px;}
-
-  /* ===== Awards ===== */
-  .award-list{display:flex;flex-direction:column;gap:10px;}
-  .award-item{
-    display:flex;gap:12px;align-items:flex-start;
-    background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15px;
-  }
-
-  /* ===== Research ===== */
-  .research-item{
-    background:var(--soft);
-    border-radius:14px;
-    padding:16px 18px;
-  }
-  .research-title{font-size:15.5px;font-weight:700;margin-bottom:8px;}
-  .research-sub{font-size:14.5px;color:var(--text-sub);padding-left:18px;position:relative;}
-  .research-sub::before{
-    content:"";position:absolute;left:4px;top:10px;
-    width:5px;height:5px;border-radius:50%;background:var(--text-sub);
-  }
-
-  /* ===== Papers ===== */
-  .paper-list{display:flex;flex-direction:column;gap:14px;}
-  .paper{
-    border-left:3px solid var(--primary);
-    background:var(--soft);
-    border-radius:0 12px 12px 0;
-    padding:14px 18px;
-  }
-  .paper-title{
-    font-size:15px;
-    font-weight:600;
-    color:var(--primary);
-    line-height:1.55;
-  }
-  .paper-title a{color:inherit;text-decoration:none;}
-  .paper-title a:hover{text-decoration:underline;}
-  .paper-meta{
-    margin-top:8px;
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:10px;
-    font-size:13.5px;
-    color:var(--text-sub);
-  }
-  .badge-if{
-    background:var(--badge-if);
+  .side-name{
+    text-align:center;
+    font-size:31px;font-weight:800;letter-spacing:5px;
     color:#fff;
-    border-radius:6px;
-    padding:2px 9px;
-    font-weight:700;
-    font-size:12.5px;
   }
-  .badge-role{
-    background:var(--badge-role);
-    color:var(--badge-role-text);
-    border-radius:6px;
-    padding:2px 9px;
-    font-weight:600;
-    font-size:12.5px;
+  .side-en{
+    text-align:center;
+    font-size:12px;letter-spacing:4px;font-weight:500;
+    color:rgba(255,255,255,.6);
+    margin-top:4px;
   }
-
-  /* ===== Skills ===== */
-  .skill-tags{display:flex;flex-wrap:wrap;gap:10px;}
-  .tag{
-    background:var(--tag-bg);
-    border-radius:999px;
-    padding:8px 16px;
-    font-size:14px;
-    color:var(--text);
+  .side-role{
+    text-align:center;
+    font-size:13px;
+    color:#cfe2f2;
+    margin-top:12px;
+    line-height:1.6;
+  }
+  .side-org{
+    display:flex;gap:6px;justify-content:center;align-items:flex-start;
+    font-size:13px;color:var(--side-sub);
+    margin-top:8px;
+    text-align:center;
   }
 
-  /* ===== Self evaluation ===== */
-  .eval-list{display:flex;flex-direction:column;gap:14px;}
-  .eval-group .eval-head{font-size:15.5px;font-weight:700;margin-bottom:6px;}
-  .eval-group ul{padding-left:20px;display:flex;flex-direction:column;gap:6px;}
-  .eval-group li{font-size:14.5px;color:var(--text);}
+  .side-block{margin-top:30px;}
+  .side-title{
+    display:flex;align-items:center;gap:10px;
+    padding-bottom:9px;
+    border-bottom:1px solid rgba(255,255,255,.28);
+    margin-bottom:14px;
+  }
+  .side-title .ic{
+    flex:0 0 26px;width:26px;height:26px;border-radius:50%;
+    background:#fff;color:#31363c;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .side-title h3{font-size:16.5px;font-weight:800;letter-spacing:1.5px;color:#fff;}
+  .side-row{
+    display:grid;grid-template-columns:72px minmax(0,1fr);
+    gap:10px;
+    font-size:13.6px;line-height:1.65;
+    padding:6px 0;
+  }
+  .side-row dt{color:var(--side-sub);}
+  .side-row dd{color:#f0f2f4;font-weight:500;}
+  .side-chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .side-chip{
+    font-size:12.6px;
+    padding:5px 10px;
+    border-radius:4px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.13);
+    color:#e6e9ec;
+  }
+  .side-list{display:flex;flex-direction:column;gap:9px;}
+  .side-list li{
+    list-style:none;
+    font-size:13.6px;color:#e6e9ec;
+    padding-left:13px;position:relative;line-height:1.6;
+  }
+  .side-list li::before{
+    content:"";position:absolute;left:0;top:8px;
+    width:5px;height:5px;border-radius:50%;background:#7fb0d8;
+  }
+  .side-list li b{color:#fff;font-weight:700;}
 
-  /* ===== Responsive ===== */
-  @media (max-width:860px){
-    body{padding:16px 8px;}
-    .header{grid-template-columns:1fr;}
-    .header-main{padding:24px 22px;gap:18px;}
-    .header-basic{border-left:0;border-top:1px solid var(--line);padding:20px 22px 24px;}
-    .hb-list{justify-content:flex-start;}
-    .body{grid-template-columns:1fr;padding:24px 22px 30px;gap:26px;}
-    .avatar{flex:0 0 104px;width:104px;height:132px;}
-    .name{font-size:26px;}
+  /* ============ 右侧主栏 ============ */
+  .main{
+    padding:44px 44px 46px;
+    background:#fff;
+  }
+  .sec{margin-bottom:36px;}
+  .sec:last-child{margin-bottom:0;}
+  .sec-head{
+    display:flex;align-items:center;gap:11px;
+    padding-bottom:9px;
+    border-bottom:1.5px solid var(--line);
+    margin-bottom:18px;
+  }
+  .sec-head .ic{
+    flex:0 0 28px;width:28px;height:28px;border-radius:50%;
+    background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sec-head h2{
+    font-size:20.5px;font-weight:800;letter-spacing:1px;
+    color:var(--blue-dark);
   }
 
-  /* ===== Print ===== */
+  .entry{margin-bottom:22px;}
+  .entry:last-child{margin-bottom:0;}
+  .entry-top{
+    display:grid;
+    grid-template-columns:126px minmax(0,1fr) auto;
+    gap:12px;
+    align-items:baseline;
+  }
+  .entry-date{
+    font-size:13.4px;color:var(--sub);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.2px;
+    white-space:nowrap;
+  }
+  .entry-org{font-size:15.4px;font-weight:800;color:var(--blue-dark);}
+  .entry-role{font-size:13.4px;color:var(--ink);text-align:right;}
+  .entry-body{margin-top:6px;}
+  .entry-body li{
+    list-style:none;
+    font-size:13.8px;color:#3c4a58;line-height:1.72;
+    padding-left:15px;position:relative;
+  }
+  .entry-body li::before{
+    content:"";position:absolute;left:0;top:9px;
+    width:5px;height:5px;border-radius:50%;background:#9db6cd;
+  }
+
+  /* 论文 */
+  .pub{
+    display:grid;grid-template-columns:28px minmax(0,1fr);
+    gap:10px;
+    padding:13px 0;
+    border-bottom:1px dashed #e4ebf3;
+  }
+  .pub:last-child{border-bottom:0;padding-bottom:0;}
+  .pub-no{
+    font-size:12.4px;font-weight:800;color:#a5b6c8;
+    letter-spacing:.5px;padding-top:2px;
+  }
+  .pub-title{font-size:13.8px;font-weight:700;line-height:1.6;}
+  .pub-title a{color:#1c3c59;text-decoration:none;border-bottom:1px solid rgba(31,111,178,.35);}
+  .pub-meta{
+    margin-top:5px;
+    font-size:12.8px;color:var(--sub);
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  }
+  .pub-meta .sep{color:#cbd5e0;}
+  .if{color:var(--blue);font-weight:800;}
+  .role-tag{
+    color:#8a6a10;
+    background:#fdf5e0;
+    border-radius:3px;
+    padding:1px 7px;font-size:11.9px;font-weight:700;
+  }
+
+  /* 自我评价 */
+  .eval-group{margin-bottom:10px;}
+  .eval-group:last-child{margin-bottom:0;}
+  .eval-head{
+    font-size:14px;font-weight:800;color:var(--blue-dark);
+    margin-bottom:4px;
+  }
+  .eval-group ul{display:flex;flex-direction:column;gap:4px;}
+  .eval-group li{
+    list-style:none;
+    font-size:13.6px;color:#3c4a58;line-height:1.72;
+    padding-left:15px;position:relative;
+  }
+  .eval-group li::before{
+    content:"";position:absolute;left:0;top:9px;
+    width:5px;height:5px;border-radius:50%;background:#9db6cd;
+  }
+
   @media print{
-    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
-    html,body{background:#fff;}
-    body{padding:0;}
-    .resume{max-width:none;border-radius:0;box-shadow:none;}
-    .header{grid-template-columns:minmax(0,1fr) 264px;}
-    .header-main{padding:18px 20px 18px 22px;gap:18px;}
-    .avatar{flex:0 0 96px;width:96px;height:120px;border-radius:8px;}
-    .name{font-size:27px;letter-spacing:.5px;}
-    .name .en{font-size:21px;margin-left:8px;}
-    .tagline{font-size:13.5px;margin-top:5px;}
-    .contact{margin-top:7px;}
-    .email-pill{font-size:12px;}
-    .org-line{font-size:12px;margin-top:5px;}
-    .header-basic{padding:18px 18px 18px 16px;gap:8px;}
-    .hb-title{font-size:12.5px;}
-    .hb-row{grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:11.5px;padding:5px 0;}
-    .body{padding:16px 22px 18px;gap:10px 22px;}
-    .col{gap:16px;}
-    .section-title{font-size:15px;margin-bottom:9px;gap:7px;}
-    .section-title .icon{font-size:15px;}
-    section{break-inside:avoid;}
-    .tl-item{padding:0 0 11px 17px;}
-    .tl-date{font-size:11.5px;}
-    .tl-org{font-size:13px;margin:2px 0;}
-    .tl-desc,.tl-sub{font-size:11.5px;}
-    .paper-list{gap:8px;}
-    .paper{padding:9px 12px;break-inside:avoid;}
-    .paper-title{font-size:11.8px;line-height:1.5;}
-    .paper-meta{font-size:10.5px;margin-top:5px;gap:7px;}
-    .badge-if,.badge-role{font-size:10px;padding:1px 6px;}
-    .award-list{gap:6px;}
-    .award-item{padding:8px 12px;font-size:11.8px;}
-    .research-item{padding:10px 12px;border-radius:10px;}
-    .research-title{font-size:12.5px;margin-bottom:5px;}
-    .research-sub{font-size:11.5px;}
-    .skill-tags{gap:7px;}
-    .tag{padding:5px 11px;font-size:11.5px;}
-    .eval-list{gap:8px;}
-    .eval-head{font-size:12.5px !important;margin-bottom:3px !important;}
-    .eval-group li{font-size:11.5px;}
-    @page{size:A4;margin:10mm;}
+    @page{size:1080px 1527px;margin:0;}
+    body{background:#fff;padding:0;}
+    .page{width:1080px;min-height:1527px;margin:0;box-shadow:none;}
+    .main{padding:34px 44px 34px;}
+    .sec{margin-bottom:26px;}
+    .entry{margin-bottom:16px;}
+    .sec-head{margin-bottom:13px;padding-bottom:8px;}
+    .pub{padding:9px 0;}
   }
 </style>
 </head>
 <body>
-<div class="resume">
+<div class="page">
 
-  <!-- Header -->
-  <header class="header">
-    <div class="header-main">
-      <div class="avatar">
-        <img src="https://aka.doubaocdn.com/s/YGD7qCVNc5" alt="刘宏 证件照">
-      </div>
-      <div class="header-info">
-        <h1 class="name">刘宏<span class="en">Liu Hong</span></h1>
-        <p class="tagline">肿瘤学博士后 · 临床医师 · 生物信息学爱好者</p>
-        <div class="contact">
-          <span class="email-pill">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8fa6bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="m3 7 9 6 9-6"></path>
-            </svg>
-            ******@smu.edu.cn
-          </span>
-          <span class="org-line" style="margin-top:0;">
-            <span>·</span>
-            <span>南方医科大学珠江医院 · 肿瘤科博士后</span>
-          </span>
-        </div>
+  <!-- ================= 左侧 ================= -->
+  <aside class="side">
+    <div class="hero">
+      <div class="hero-brand">RESUME</div>
+      <div class="photo">
+        <img src="https://aka.doubaocdn.com/s/oIDfbnnjhf" alt="刘宏 证件照">
       </div>
     </div>
-    <aside class="header-basic">
-      <h3 class="hb-title">基本信息</h3>
-      <dl class="hb-list">
-        <div class="hb-row"><dt>出生年月</dt><dd>1993年04月</dd></div>
-        <div class="hb-row"><dt>现职称</dt><dd>住院医师</dd></div>
-        <div class="hb-row"><dt>专业方向</dt><dd>肿瘤学（专业型，肿瘤内科）</dd></div>
-        <div class="hb-row"><dt>资格证书</dt><dd>医师资格证、执业医师证、住院医师规培证、GCP、CET-6</dd></div>
+
+    <h1 class="side-name">刘宏</h1>
+    <div class="side-en">LIU HONG</div>
+    <p class="side-role">肿瘤学博士后 · 临床医师<br>生物信息学爱好者</p>
+    <div class="side-org"><span>南方医科大学珠江医院 · 肿瘤中心博士后</span></div>
+
+    <div class="side-block">
+      <div class="side-title">
+        <span class="ic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.4 17c.7-1.6 2-2.4 3.6-2.4s2.9.8 3.6 2.4"/></svg>
+        </span>
+        <h3>基本信息</h3>
+      </div>
+      <dl>
+        <div class="side-row"><dt>出生年月</dt><dd>1993年04月</dd></div>
+        <div class="side-row"><dt>现职称</dt><dd>住院医师</dd></div>
+        <div class="side-row"><dt>专业方向</dt><dd>肿瘤学（专业型，肿瘤内科）</dd></div>
+        <div class="side-row"><dt>资格证书</dt><dd>医师资格证、执业医师证、住院医师规培证、GCP、CET-6</dd></div>
+        <div class="side-row"><dt>邮箱</dt><dd>liu_hong@smu.edu.cn</dd></div>
       </dl>
-    </aside>
-  </header>
-
-  <div class="body">
-    <!-- Left column -->
-    <div class="col">
-
-      <!-- Education -->
-      <section>
-        <h2 class="section-title"><span class="icon">🎓</span>教育经历</h2>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-date">2022.09 – 2025.06</div>
-            <div class="tl-org">中山大学肿瘤防治中心</div>
-            <div class="tl-desc">临床医学 · 博士研究生（临床医学/肿瘤学）</div>
-            <div class="tl-sub">导师：黄岩 教授</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2017.09 – 2020.06</div>
-            <div class="tl-org">浙江大学医学院附属第二医院</div>
-            <div class="tl-desc">临床医学 · 硕士研究生（临床医学/肿瘤学）</div>
-            <div class="tl-sub">导师：何雪心 教授</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2012.09 – 2017.06</div>
-            <div class="tl-org">南昌大学</div>
-            <div class="tl-desc">临床医学 · 本科</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Publications -->
-      <section>
-        <h2 class="section-title"><span class="icon">📄</span>论文发表</h2>
-        <div class="paper-list">
-          <div class="paper">
-            <div class="paper-title"><a href="https://link.springer.com/article/10.1186/s12967-026-08949-7" target="_blank" rel="noopener noreferrer">GSTP1 is associated with NSCLC immunotherapy resistance: multi-omic discovery via transformer-based perturbation across 109 cell types</a></div>
-            <div class="paper-meta">
-              <span>Journal of Translational Medicine</span>
-              <span class="badge-if">IF=9.7</span>
-              <span class="badge-role">共一作者（第一）</span>
-            </div>
-          </div>
-          <div class="paper">
-            <div class="paper-title"><a href="https://translational-medicine.biomedcentral.com/articles/10.1186/s12967-024-05123-9" target="_blank" rel="noopener noreferrer">Integrated analysis of single-cell and bulk RNA sequencing data reveals a myeloid cell-related regulon predicting neoadjuvant immunotherapy response across cancers</a></div>
-            <div class="paper-meta">
-              <span>Journal of Translational Medicine</span>
-              <span class="badge-if">IF=9.7</span>
-              <span class="badge-role">共一作者（第一）</span>
-            </div>
-          </div>
-          <div class="paper">
-            <div class="paper-title"><a href="https://onlinelibrary.wiley.com/doi/10.1002/cam4.2644" target="_blank" rel="noopener noreferrer">Predictive value of a nomogram for melanomas with brain metastases at initial diagnosis</a></div>
-            <div class="paper-meta">
-              <span>Cancer Medicine</span>
-              <span class="badge-if">IF=3.5</span>
-              <span class="badge-role">共一作者（第一）</span>
-            </div>
-          </div>
-          <div class="paper">
-            <div class="paper-title"><a href="https://onlinelibrary.wiley.com/doi/10.1002/cam4.3030" target="_blank" rel="noopener noreferrer">Evaluating overall survival and competing risks of survival in patients with early-stage breast cancer using a comprehensive nomogram</a></div>
-            <div class="paper-meta">
-              <span>Cancer Medicine</span>
-              <span class="badge-if">IF=3.5</span>
-              <span class="badge-role">共一作者（第二）</span>
-            </div>
-          </div>
-          <div class="paper">
-            <div class="paper-title"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038925/" target="_blank" rel="noopener noreferrer">Prognosis of ovarian clear cell cancer compared to other epithelial cancer types: a population-based analysis</a></div>
-            <div class="paper-meta">
-              <span>Oncology Letters</span>
-              <span class="badge-if">IF=2.1</span>
-              <span class="badge-role">共一作者（第一）</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
 
-    <!-- Right column -->
-    <div class="col">
-
-      <!-- Work experience -->
-      <section>
-        <h2 class="section-title"><span class="icon">💼</span>工作经历</h2>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-date">2025.07 – 至今</div>
-            <div class="tl-org">南方医科大学珠江医院</div>
-            <div class="tl-desc">肿瘤科 · 博士后（研究方向：肿瘤免疫治疗耐药）</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">2020.09 – 2022.06</div>
-            <div class="tl-org">中国医学科学院肿瘤医院深圳医院</div>
-            <div class="tl-desc">住院医师</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Awards -->
-      <section>
-        <h2 class="section-title"><span class="icon">🏆</span>获奖情况</h2>
-        <div class="award-list">
-          <div class="award-item"><span class="dot"></span><span><b>博士：</b>校三等奖学金</span></div>
-          <div class="award-item"><span class="dot"></span><span><b>硕士：</b>校优秀毕业生、校三好学生</span></div>
-          <div class="award-item"><span class="dot"></span><span><b>本科：</b>校二等奖学金</span></div>
-        </div>
-      </section>
-
-      <!-- Research -->
-      <section>
-        <h2 class="section-title"><span class="icon">🔬</span>科研经历</h2>
-        <div class="research-item">
-          <div class="research-title">免疫治疗耐药小鼠模型的构建、多组学测序和分析及关键基因逆转耐药机制研究</div>
-          <div class="research-sub">负责小鼠模型构建、样本收集、数据收集、分析及基础实验全流程</div>
-        </div>
-      </section>
-
-      <!-- Skills -->
-      <section>
-        <h2 class="section-title"><span class="icon">💻</span>技术能力</h2>
-        <div class="skill-tags">
-          <span class="tag">R</span>
-          <span class="tag">Python</span>
-          <span class="tag">Linux / Shell</span>
-          <span class="tag">HTML / CSS / JavaScript</span>
-          <span class="tag">R Shiny</span>
-          <span class="tag">scRNAseq、空间转录组分析</span>
-          <span class="tag">ATAC-seq/scATAC-seq/ChIP-seq/CUT&amp;Tag</span>
-        </div>
-      </section>
-
-      <!-- Self evaluation -->
-      <section>
-        <h2 class="section-title"><span class="icon">✅</span>自我评价</h2>
-        <div class="eval-list">
-          <div class="eval-group">
-            <div class="eval-head">临床素养：</div>
-            <ul>
-              <li>完成住院医师规范化培训，2年三甲医院肿瘤科临床经验，知识扎实</li>
-            </ul>
-          </div>
-          <div class="eval-group">
-            <div class="eval-head">科研素养：</div>
-            <ul>
-              <li>熟悉多种分子生物学实验技术（包括 ATAC-seq、CUT&amp;Tag 自建库等）</li>
-              <li>熟练掌握多组学（bulk RNAseq、scRNAseq、空间转录组、ATAC-seq、CUT&amp;Tag 等）上下游分析流程</li>
-              <li>具备网页数据库搭建全流程能力</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
+    <div class="side-block">
+      <div class="side-title">
+        <span class="ic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+        </span>
+        <h3>技术能力</h3>
+      </div>
+      <div class="side-chips">
+        <span class="side-chip">R</span>
+        <span class="side-chip">Python</span>
+        <span class="side-chip">Linux / Shell</span>
+        <span class="side-chip">HTML / CSS / JavaScript</span>
+        <span class="side-chip">R Shiny</span>
+        <span class="side-chip">scRNAseq、空间转录组分析</span>
+        <span class="side-chip">ATAC-seq/scATAC-seq/ChIP-seq/CUT&amp;Tag</span>
+        <span class="side-chip">网页数据库搭建</span>
+      </div>
     </div>
-  </div>
+
+    <div class="side-block">
+      <div class="side-title">
+        <span class="ic">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0z"/><path d="M8 4H5v2a3 3 0 0 0 3 3"/><path d="M16 4h3v2a3 3 0 0 1-3 3"/><path d="M12 12v5"/><path d="M9 20h6"/></svg>
+        </span>
+        <h3>获奖情况</h3>
+      </div>
+      <ul class="side-list">
+        <li><b>博士：</b>校三等奖学金</li>
+        <li><b>硕士：</b>校优秀毕业生、校三好学生</li>
+        <li><b>本科：</b>校二等奖学金</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ================= 右侧 ================= -->
+  <main class="main">
+
+    <!-- 教育经历 -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8"/></svg>
+        </span>
+        <h2>教育经历</h2>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-date">2022.09 – 2025.06</span>
+          <span class="entry-org">中山大学·肿瘤防治中心</span>
+          <span class="entry-role">临床医学 · 博士研究生（临床医学/肿瘤学）</span>
+        </div>
+        <ul class="entry-body"><li>导师：黄岩 教授</li></ul>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-date">2017.09 – 2020.06</span>
+          <span class="entry-org">浙江大学·医学院附属第二医院</span>
+          <span class="entry-role">临床医学 · 硕士研究生（临床医学/肿瘤学）</span>
+        </div>
+        <ul class="entry-body"><li>导师：何雪心 教授</li></ul>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-date">2012.09 – 2017.06</span>
+          <span class="entry-org">南昌大学</span>
+          <span class="entry-role">临床医学 · 本科</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.2A2.2 2.2 0 0 1 10.7 3h2.6a2.2 2.2 0 0 1 2.2 2.2V7"/><path d="M3 12.5h18"/></svg>
+        </span>
+        <h2>工作经历</h2>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-date">2025.07 – 至今</span>
+          <span class="entry-org">南方医科大学·珠江医院</span>
+          <span class="entry-role">肿瘤中心 · 博士后（研究方向：肿瘤免疫治疗耐药）</span>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-date">2020.09 – 2022.06</span>
+          <span class="entry-org">中国医学科学院肿瘤医院深圳医院</span>
+          <span class="entry-role">肿瘤内科 · 住院医师</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 科研经历 -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.6L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 8.6V3"/><path d="M7.2 15h9.6"/></svg>
+        </span>
+        <h2>科研经历</h2>
+      </div>
+      <div class="entry">
+        <div class="entry-top" style="grid-template-columns:1fr;">
+          <span class="entry-org" style="font-size:14.8px;line-height:1.55;">免疫治疗耐药小鼠模型的构建、多组学测序和分析及关键基因逆转耐药机制研究</span>
+        </div>
+        <ul class="entry-body"><li>负责小鼠模型构建、样本收集、数据收集、分析及基础实验全流程</li></ul>
+      </div>
+    </section>
+
+    <!-- 论文发表 -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7"/><path d="M8.5 16.5h4.5"/></svg>
+        </span>
+        <h2>论文发表</h2>
+      </div>
+
+      <div class="pub">
+        <span class="pub-no">01</span>
+        <div>
+          <div class="pub-title"><a href="https://link.springer.com/article/10.1186/s12967-026-08949-7" target="_blank" rel="noopener noreferrer">GSTP1 is associated with NSCLC immunotherapy resistance: multi-omic discovery via transformer-based perturbation across 109 cell types</a></div>
+          <div class="pub-meta"><span>Journal of Translational Medicine</span><span class="sep">|</span><span class="if">IF 9.7</span><span class="role-tag">共一作者（第一）</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="pub-no">02</span>
+        <div>
+          <div class="pub-title"><a href="https://translational-medicine.biomedcentral.com/articles/10.1186/s12967-024-05123-9" target="_blank" rel="noopener noreferrer">Integrated analysis of single-cell and bulk RNA sequencing data reveals a myeloid cell-related regulon predicting neoadjuvant immunotherapy response across cancers</a></div>
+          <div class="pub-meta"><span>Journal of Translational Medicine</span><span class="sep">|</span><span class="if">IF 9.7</span><span class="role-tag">共一作者（第一）</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="pub-no">03</span>
+        <div>
+          <div class="pub-title"><a href="https://onlinelibrary.wiley.com/doi/10.1002/cam4.2644" target="_blank" rel="noopener noreferrer">Predictive value of a nomogram for melanomas with brain metastases at initial diagnosis</a></div>
+          <div class="pub-meta"><span>Cancer Medicine</span><span class="sep">|</span><span class="if">IF 3.5</span><span class="role-tag">共一作者（第一）</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="pub-no">04</span>
+        <div>
+          <div class="pub-title"><a href="https://onlinelibrary.wiley.com/doi/10.1002/cam4.3030" target="_blank" rel="noopener noreferrer">Evaluating overall survival and competing risks of survival in patients with early-stage breast cancer using a comprehensive nomogram</a></div>
+          <div class="pub-meta"><span>Cancer Medicine</span><span class="sep">|</span><span class="if">IF 3.5</span><span class="role-tag">共一作者（第二）</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="pub-no">05</span>
+        <div>
+          <div class="pub-title"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038925/" target="_blank" rel="noopener noreferrer">Prognosis of ovarian clear cell cancer compared to other epithelial cancer types: a population-based analysis</a></div>
+          <div class="pub-meta"><span>Oncology Letters</span><span class="sep">|</span><span class="if">IF 2.1</span><span class="role-tag">共一作者（第一）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 自我评价 -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="ic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>
+        </span>
+        <h2>自我评价</h2>
+      </div>
+      <div class="eval-group">
+        <div class="eval-head">临床素养</div>
+        <ul><li>完成住院医师规范化培训，2年三甲医院肿瘤科临床经验，知识扎实</li></ul>
+      </div>
+      <div class="eval-group">
+        <div class="eval-head">科研素养</div>
+        <ul>
+          <li>熟悉多种分子生物学实验技术（包括 ATAC-seq、CUT&amp;Tag 自建库等）</li>
+          <li>熟练掌握多组学（bulk RNAseq、scRNAseq、空间转录组、ATAC-seq、CUT&amp;Tag 等）上下游分析流程</li>
+          <li>具备网页数据库搭建全流程能力</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
 </div>
 </body>
 </html>
